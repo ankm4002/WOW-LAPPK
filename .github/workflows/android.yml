@@ -25,8 +25,8 @@ jobs:
       - name: Build APK
         working-directory: source/WOW_LAPPK_Full_Starter
         run: gradle assembleDebug
-        working-directory: source/WOW_LAPPK_Full_Starter
-        run: gradle assembleDebug
+        
+      
 
       - uses: actions/upload-artifact@v4
         with:
