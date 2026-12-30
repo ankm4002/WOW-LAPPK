@@ -22,7 +22,7 @@ jobs:
 
       - name: Extract new project
         run: unzip -o WOW_LAPPK_Full_Starter_v1.zip -d source
-                - name: Build APK
+      - name: Build APK
         working-directory: source/WOW_LAPPK_Full_Starter
         run: gradle assembleDebug
         working-directory: source/WOW_LAPPK_Full_Starter
