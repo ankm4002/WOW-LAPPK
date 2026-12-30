@@ -24,8 +24,8 @@ jobs:
         run: unzip -o WOW_LAPPK_Android_Starter_v1.zip -d project
       - name: Fix Java and Kotlin target
         run: |
-          sed -i 's/JavaVersion.VERSION_1_8/JavaVersion.VERSION_17/g' project/app/build.gradle.kts
-          sed -i 's/jvmTarget = "1.8"/jvmTarget = "17"/g' project/app/build.gradle.kts
+          sed -i 's/VERSION_1_8/VERSION_17/g' project/app/build.gradle.kts
+          sed -i 's/"1\.8"/"17"/g' project/app/build.gradle.kts
       - name: Build APK
         working-directory: project
         run: gradle assembleDebug
