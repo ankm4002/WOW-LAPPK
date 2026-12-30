@@ -22,6 +22,8 @@ jobs:
 
       - name: Extract new project
         run: unzip -o WOW_LAPPK_Full_Starter_v1.zip -d source
+      - name: Update MainActivity
+        run: cp MainActivity.kt source/WOW_LAPPK_Full_Starter/app/src/main/java/com/wowlappk/driver/MainActivity.kt
       - name: Build APK
         working-directory: source/WOW_LAPPK_Full_Starter
         run: gradle assembleDebug
