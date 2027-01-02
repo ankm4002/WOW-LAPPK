@@ -1,3 +1,4 @@
+
 name: Build WOW LAPPK APK
 
 on:
@@ -8,29 +9,27 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
 
-      - uses: actions/setup-java@v4
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
 
-      - uses: gradle/actions/setup-gradle@v4
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
 
-      - name: Extract new project
-        run: unzip -o WOW_LAPPK_Full_Starter_v1.zip -d source
-      - name: Update MainActivity
-        run: cp MainActivity.kt source/WOW_LAPPK_Full_Starter/app/src/main/java/com/wowlappk/driver/MainActivity.kt
-      - name: Build APK
-        working-directory: source/WOW_LAPPK_Full_Starter
+      - name: Build Driver APK
         run: gradle assembleDebug
-        
-      
 
-      - uses: actions/upload-artifact@v4
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
         with:
-          name: WOW-LAPPK-APK
-          path: source/WOW_LAPPK_Full_Starter/app/build/outputs/apk/debug/*.apk
+          name: WOW-LAPPK-DRIVER-APK
+          path: app/build/outputs/apk/debug/*.apk
