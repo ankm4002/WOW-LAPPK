@@ -1,12 +1,12 @@
 package com.wowlappk.driver
 
-import android.os.Bundle
+import android.os.Bundle\nimport android.graphics.Color as AndroidColor
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.*
+import androidx.compose.material3.*\nimport androidx.compose.ui.graphics.Color\nimport androidx.compose.ui.layout.ContentScale\nimport coil.compose.AsyncImage\nimport com.google.firebase.firestore.FirebaseFirestore
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -62,6 +62,24 @@ class MainActivity : ComponentActivity() {
 private fun WowApp() {
     val context = LocalContext.current
     val prefs = remember { context.getSharedPreferences("wow_lappk", 0) }
+    var remoteLogo by remember { mutableStateOf("") }
+    var remoteWallpaper by remember { mutableStateOf("") }
+    var remoteTheme by remember { mutableStateOf("#1565C0") }
+    DisposableEffect(Unit) {
+        val registration = FirebaseFirestore.getInstance()
+            .collection("app_settings").document("global")
+            .addSnapshotListener { snapshot, error ->
+                if (error == null && snapshot != null && snapshot.exists()) {
+                    remoteLogo = snapshot.getString("logoUrl").orEmpty().takeIf { it != "none" }.orEmpty()
+                    remoteWallpaper = snapshot.getString("wallpaperUrl").orEmpty().takeIf { it != "none" }.orEmpty()
+                    remoteTheme = snapshot.getString("themeColor")?.takeIf { it.matches(Regex("#[0-9A-Fa-f]{6}")) } ?: "#1565C0"
+                }
+            }
+        onDispose { registration.remove() }
+    }
+    val themeColor = remember(remoteTheme) {
+        try { Color(AndroidColor.parseColor(remoteTheme)) } catch (_: Exception) { Color(0xFF1565C0) }
+    }
     var language by remember { mutableStateOf(prefs.getString("language", "hi") ?: "hi") }
     var mobile by remember { mutableStateOf(prefs.getString("mobile", "") ?: "") }
     var loggedIn by remember { mutableStateOf(prefs.getBoolean("logged_in", false)) }
@@ -100,7 +118,15 @@ private fun WowApp() {
 
     Surface(Modifier.fillMaxSize()) {
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Text(tr(language, "WOW LAPPK"), style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
+            if (remoteWallpaper.isNotBlank()) {
+                AsyncImage(model = remoteWallpaper, contentDescription = "WOW LAPPK wallpaper",
+                    modifier = Modifier.fillMaxWidth().height(150.dp), contentScale = ContentScale.Crop)
+            }
+            if (remoteLogo.isNotBlank()) {
+                AsyncImage(model = remoteLogo, contentDescription = "WOW LAPPK logo",
+                    modifier = Modifier.size(104.dp), contentScale = ContentScale.Fit)
+            }
+            Text(tr(language, "WOW LAPPK"), style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold, color = themeColor)
             Text(tr(language, "Driver settings • Starter version"), style = MaterialTheme.typography.bodyMedium)
             Text(tr(language, "Language / भाषा"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -184,11 +210,12 @@ private fun WowApp() {
                     e.apply(); saveLocationItems("pickup_items", pickupLocations); saveLocationItems("drop_items", dropLocations)
                     saveLocationItems("allowed_items", allowedLocations); saveLocationItems("blocked_items", blockedLocations)
                     savedMessage = "Settings saved on this phone"
-                }, modifier = Modifier.fillMaxWidth()) { Text(tr(language, "Save Settings")) }
+                }, modifier = Modifier.fillMaxWidth(), colors = ButtonDefaults.buttonColors(containerColor = themeColor)) { Text(tr(language, "Save Settings")) }
                 if (savedMessage.isNotBlank()) Text(savedMessage, color = MaterialTheme.colorScheme.primary)
                 OutlinedButton(onClick = { loggedIn = false; prefs.edit().putBoolean("logged_in", false).apply() }, modifier = Modifier.fillMaxWidth()) { Text(tr(language, "Logout")) }
             }
             Text("WOW LAPPK • ${tr(language, "Prototype only")}", style = MaterialTheme.typography.labelSmall)
+            Text("Design settings Admin App से online sync होते हैं।", style = MaterialTheme.typography.bodySmall)
         }
     }
 }
