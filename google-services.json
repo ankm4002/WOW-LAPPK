@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "289441628164",
+    "project_id": "wow-lappk-admin",
+    "storage_bucket": "wow-lappk-admin.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:289441628164:android:9a8f3c80d2940d371a3551",
+        "android_client_info": {
+          "package_name": "com.wowlappk.admin"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB1niY1fktAErud9DwOTRxm1BL0FzE_ujI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:289441628164:android:6536f51a1268372a1a3551",
+        "android_client_info": {
+          "package_name": "com.wowlappk.driver"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB1niY1fktAErud9DwOTRxm1BL0FzE_ujI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
